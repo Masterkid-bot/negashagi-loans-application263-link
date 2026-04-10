@@ -1,0 +1,26 @@
+<form id="signupForm" enctype="multipart/form-data">
+  <input type="text" placeholder="Full Name" name="name" required />
+  <input type="email" placeholder="Email" name="email" required />
+  <input type="password" placeholder="Password" name="password" required />
+  <input type="file" name="idDocument" required />
+  <input type="file" name="selfie" required />
+  <button type="submit">Sign Up</button>
+</form>
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: "your-email@gmail.com",
+    pass: "your-app-password"
+  }
+});
+
+function sendOTP(email, otp) {
+  transporter.sendMail({
+    from: "Bot App",
+    to: email,
+    subject: "Verification Code",
+    text: `Your code is: ${otp}`
+  });
+}
